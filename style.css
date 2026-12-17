@@ -1,0 +1,128 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #111;
+  color: #f4f4f4;
+  line-height: 1.5;
+  padding: 1rem;
+}
+
+header {
+  text-align: center;
+  margin: 1rem 0 2rem;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+header p {
+  color: #888;
+  font-size: 0.85rem;
+}
+
+/* Responsive Grid */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.photo-card {
+  background: #1a1a1a;
+  border-radius: 8px;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Remove default browser triangle arrow on <summary> */
+.photo-card summary {
+  list-style: none;
+  cursor: pointer;
+}
+.photo-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.photo-card summary img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.caption {
+  display: block;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+/* Full-screen overlay when <details> is open */
+.photo-card[open] .lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  pointer-events: none; /* Lets taps pass through to close */
+}
+
+/* Make the <summary> act as the full-screen tap-to-close backdrop when open */
+.photo-card[open] summary::after {
+  content: "×";
+  position: fixed;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  z-index: 1002;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-card[open] summary::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+}
+
+.lightbox img {
+  max-width: 96vw;
+  max-height: 82dvh;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.close-hint {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+@media (min-width: 768px) {
+  body { padding: 2rem; }
+  header { margin: 1rem 0 3rem; }
+  header h1 { font-size: 2rem; }
+  .gallery { gap: 1.5rem; }
+}
