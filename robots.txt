@@ -1,4 +1,14 @@
 User-agent: *
-Disallow: /static/
-Disallow: /thumbnails/
-Disallow: /images/
+Disallow: /photos/
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
